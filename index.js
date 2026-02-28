@@ -37,34 +37,53 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     circles.forEach(circle => {
-        const imgElement = circle.querySelector("img");
+        let imgElement = circle.querySelector("img");
+        if (!imgElement) {
+            imgElement = document.createElement('img');
+            imgElement.setAttribute('alt', '');
+            imgElement.setAttribute('loading', 'lazy');
+            circle.appendChild(imgElement);
+        } else {
+            imgElement.setAttribute('loading', 'lazy');
+            if (!imgElement.hasAttribute('alt')) imgElement.setAttribute('alt', '');
+        }
 
         // Function to change the image randomly
         function changeImage() {
-            console.log("Changing Image")
             const randomIndex = Math.floor(Math.random() * imageSources.length);
-            imgElement.src = imageSources[randomIndex];
+            try {
+                imgElement.src = imageSources[randomIndex];
+            } catch (e) {
+                // fail silently if image can't be set
+            }
         }
 
-        // Add event listener for animation end
-        // circle.addEventListener("animationend", changeImage);
+        // Update image on each animation iteration
         circle.addEventListener("animationiteration", changeImage);
 
-        // Optionally, trigger the changeImage function at the start
+        // Trigger initial image
         changeImage();
     });
 });
 
+// Guard logo animations until DOM is ready and element exists
+document.addEventListener("DOMContentLoaded", function () {
+    const logo = document.querySelectorAll('#logo path');
+    if (logo && logo.length) {
+        for (let i = 0; i < logo.length; i++) {
+            try {
+                const len = logo[i].getTotalLength();
+                logo[i].style.strokeDasharray = len;
+                logo[i].style.strokeDashoffset = len;
+                logo[i].style.animation = `line-animation 2s ease forwards ${i/7 + 0.5}s`;
+            } catch (e) {
+                // ignore SVG measurement errors
+            }
+        }
+    }
 
-
-const logo = document.querySelectorAll('#logo path');
-
-for (let i = 0; i < logo.length; i++) {
-
-    logo[i].style.strokeDasharray = logo[i].getTotalLength();
-    logo[i].style.strokeDashoffset = logo[i].getTotalLength();
-    logo[i].style.animation = `line-animation 2s ease forwards ${i/7 + 0.5}s`;
-}
-
-const logoFill = document.querySelector('#logo');
-logoFill.style.animation = `fill-animation 2s ease forwards 2.5s`;
+    const logoFill = document.querySelector('#logo');
+    if (logoFill) {
+        logoFill.style.animation = `fill-animation 2s ease forwards 2.5s`;
+    }
+});

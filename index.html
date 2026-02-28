@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hey, I'm Suraj !</title>
     <link rel="icon" href="assets/images/settings.png" type="image/x-icon" />
     <link rel="stylesheet" type="text/css" href="index.css" />
@@ -24,29 +26,31 @@
     />
   </head>
   <body>
+    <header aria-hidden="true"></header>
+    <main>
     <!-- Background Movement -->
     <div class="circles">
       <ul>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
-        <li><img width="100%" /></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
+        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
       </ul>
     </div>
 
@@ -81,23 +85,11 @@
 
     <div>
       <div id="social-icons-wrapper">
-        <ul class="social">
-          <a href="https://x.com/SurajBarailee" target="_blank"
-            ><li class="social-icons">
-              <i class="fa fa-twitter" aria-hidden="true"></i></li
-          ></a>
-          <a href="https://github.com/surajbarailee" target="_blank"
-            ><li class="social-icons">
-              <i class="fa fa-github" aria-hidden="true"></i></li
-          ></a>
-          <a href="mailto:baraileesuraj@gmail.com" target="_blank"
-            ><li class="social-icons">
-              <i class="fa fa-envelope" aria-hidden="true"></i></li
-          ></a>
-          <a href="https://www.linkedin.com/in/surajbarailee/" target="_blank"
-            ><li class="social-icons">
-              <i class="fa fa-linkedin" aria-hidden="true"></i></li
-          ></a>
+        <ul class="social" aria-label="Social links">
+          <li class="social-icons"><a href="https://x.com/SurajBarailee" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+          <li class="social-icons"><a href="https://github.com/surajbarailee" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
+          <li class="social-icons"><a href="mailto:baraileesuraj@gmail.com" aria-label="Email"><i class="fa fa-envelope" aria-hidden="true"></i></a></li>
+          <li class="social-icons"><a href="https://www.linkedin.com/in/surajbarailee/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
         </ul>
       </div>
     </div>
@@ -113,27 +105,33 @@
     ></script>
     <script src="https://cdn.blobity.gmrchk.com/by.js"></script>
     <script>
+      // Navigation helpers (no-op if no .list items exist)
       const list = document.querySelectorAll(".list");
       function activeLink() {
         list.forEach((item) => item.classList.remove("active"));
         this.classList.add("active");
       }
       list.forEach((item) => item.addEventListener("click", activeLink));
+
       const indicator = document.querySelector("body");
       function indicatorColor() {
-      indicator.style.backgroundColor = this.style.getPropertyValue("--clr");
+        if (!this || !indicator) return;
+        indicator.style.backgroundColor = this.style.getPropertyValue("--clr");
       }
-       list.forEach((item) => item.addEventListener("click", indicatorColor));
+      list.forEach((item) => item.addEventListener("click", indicatorColor));
 
+      // Chopper text animation: scope span creation and delays to the chopper content only
       const text = document.querySelector(".chopperContent");
-      text.innerHTML = text.textContent.replace(/\S/g, "<span>$&</span>");
-
-      const elements = document.querySelectorAll("span");
-      for (let i = 0; i < elements.length; i++) {
-        elements[i].style.animationDelay =
-          (elements.length - i - 1) * 0.05 + "s";
+      if (text) {
+        text.innerHTML = text.textContent.replace(/\S/g, "<span>$&</span>");
+        const elements = text.querySelectorAll("span");
+        for (let i = 0; i < elements.length; i++) {
+          elements[i].style.animationDelay = (elements.length - i - 1) * 0.05 + "s";
+        }
       }
     </script>
     <script src="index.js"></script>
+    </main>
+    <footer aria-hidden="true"></footer>
   </body>
 </html>

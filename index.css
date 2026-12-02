@@ -20,7 +20,7 @@ body {
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr;
-  padding-bottom: 3rem; /* keeps the hero clear of the ground strip */
+  padding-bottom: 7rem; /* lets the last section scroll clear of the ground strip */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -63,7 +63,8 @@ body {
   position: fixed;
   left: 0;
   bottom: 0;
-  z-index: -1; /* behind the hero, in front of the sky (comes later in the DOM) */
+  z-index: 1; /* in front of the page: content scrolls behind it, like the sky logos */
+  background: linear-gradient(transparent, var(--paper) 66%); /* text fades out before it reaches the grass */
   width: calc(100% + 480px); /* one spare tile so the loop never shows an edge */
   height: 48px; /* px, not rem: must match the SVG tile exactly or the loop jumps */
   pointer-events: none;
@@ -123,7 +124,10 @@ body {
 
 /* ---------- Hero ---------- */
 
-main {
+.hero {
+  /* ponytail: 7rem ≈ top bar (~4rem) + ground clearance (3rem), so the hero still fills the first screen.
+     A phone whose nav wraps to two lines runs ~1.5rem past the fold; measure the bar in JS if that ever matters. */
+  min-height: calc(100svh - 7rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -241,8 +245,6 @@ h1 { font-weight: inherit; }
 }
 
 .banner {
-  padding: 0 .35em;
-  background: var(--accent);
   font-family: var(--hand);
   font-size: 1.3em;
   line-height: 1.15;
@@ -252,10 +254,15 @@ h1 { font-weight: inherit; }
     sway 2.6s ease-in-out 5.5s infinite; /* then drifts on the rope */
 }
 
+/* Each letter carries its own slice of the cloth, so the banner ripples with the text */
 .banner span {
   display: inline-block;
+  background: var(--accent);
   animation: wave 1.4s ease-in-out calc(var(--i) * -.12s) infinite;
 }
+
+.banner span:first-child { padding-left: .35em; }
+.banner span:last-child { padding-right: .35em; }
 
 /* Tow rope: from the banner, under the tail, to the belly hook (shape animated in the SVG) */
 .rope {
@@ -296,6 +303,67 @@ h1 { font-weight: inherit; }
 
 .chopper .blade + .blade { animation-delay: -.04s; } /* quarter turn apart */
 
+/* ---------- Work + Certified ---------- */
+
+.section { padding: clamp(4rem, 14svh, 9rem) var(--pad) 0; }
+
+.section h2 {
+  margin: 0 0 clamp(1.25rem, 4svh, 2.5rem) -.04em; /* optical: same left edge as the text below */
+  font-size: clamp(2.75rem, 9vw, 7rem);
+  font-weight: 800;
+  line-height: .8;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+
+.jobs { list-style: none; font-size: clamp(1.125rem, 2.4vw, 2.125rem); }
+
+.jobs li {
+  display: grid;
+  grid-template-columns: minmax(6.5em, 1fr) 2fr 1.5fr; /* when · what · where */
+  align-items: baseline;
+  gap: .2em 1em;
+  padding: .6em 0;
+  border-top: 2px solid;
+}
+
+.jobs li:last-child { border-bottom: 2px solid; }
+
+.when {
+  width: fit-content;
+  padding: 0 .12em;
+  font-family: var(--hand);
+  font-size: 1.25em;
+  line-height: 1;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 80% / 100% 50%;
+}
+
+.what { font-weight: 700; }
+.where { font-weight: 500; }
+
+.certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  list-style: none;
+  font-size: clamp(.9375rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+}
+
+.certs li {
+  padding: .5em 1.1em;
+  border: 2px solid;
+  border-radius: 99px;
+  transition: background-color .2s;
+}
+
+.certs li:hover { background: var(--accent); }
+.certs span { font-weight: 500; }
+
+@media (max-width: 40rem) {
+  .jobs li { grid-template-columns: 1fr; } /* stack: when, then what, then where */
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes rise { from { transform: translateY(.5em); opacity: 0; } }
@@ -311,7 +379,7 @@ h1 { font-weight: inherit; }
 @keyframes sway { 25% { rotate: 1.5deg; } 75% { rotate: -1.5deg; } }
 @keyframes blade { 50% { transform: scaleX(-1); } } /* side view of a spinning blade: length swings through zero */
 @keyframes bob { 50% { transform: translateY(-.2em); } }
-@keyframes wave { 50% { transform: translateY(-.12em) rotate(-4deg); } }
+@keyframes wave { 50% { transform: translateY(-.12em) skewY(-4deg); } } /* skew, not rotate: slice edges stay vertical, so neighbours stay joined */
 @keyframes drift { to { translate: calc(-100vw - 100%); rotate: var(--spin); } }
 @keyframes run { to { translate: -480px; } } /* exactly one tile, so the loop is seamless */
 @keyframes pulse { 50% { opacity: .25; } }

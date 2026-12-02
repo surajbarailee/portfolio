@@ -60,59 +60,85 @@
     </header>
 
     <main>
-      <h1>
-        <span class="sr-only">Hello, I'm Suraj Barailee</span>
-        <span class="hello" aria-hidden="true"><span style="--i: 0">H</span><span style="--i: 1">E</span><span style="--i: 2">L</span><span style="--i: 3">L</span><span style="--i: 4">O</span></span>
-      </h1>
+      <div class="hero">
+        <h1>
+          <span class="sr-only">Hello, I'm Suraj Barailee</span>
+          <span class="hello" aria-hidden="true"><span style="--i: 0">H</span><span style="--i: 1">E</span><span style="--i: 2">L</span><span style="--i: 3">L</span><span style="--i: 4">O</span></span>
+        </h1>
 
-      <div class="band">
-        <span class="im" aria-hidden="true">I'm</span>
-        <span class="signature" aria-hidden="true"></span>
-        <a class="sticker" href="mailto:baraileesuraj@gmail.com" aria-label="Say hello by email">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path id="ring" d="M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0" fill="none" />
-            <text><textPath href="#ring" textLength="238">SAY HELLO • SAY HELLO • SAY HELLO • </textPath></text>
-          </svg>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div class="band">
+          <span class="im" aria-hidden="true">I'm</span>
+          <span class="signature" aria-hidden="true"></span>
+          <a class="sticker" href="mailto:baraileesuraj@gmail.com" aria-label="Say hello by email">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path id="ring" d="M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0" fill="none" />
+              <text><textPath href="#ring" textLength="238">SAY HELLO • SAY HELLO • SAY HELLO • </textPath></text>
+            </svg>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <p class="role">a <span class="hl">fullstack developer</span></p>
+
+        <!-- The helicopter tows this whole line in, like an aerial banner -->
+        <p class="since">
+          Crafting solutions for
+          <span class="sr-only">5+ years</span>
+          <span class="tow" aria-hidden="true">
+            <span class="banner"><span style="--i: 0">5</span><span style="--i: 1">+&nbsp;</span><span style="--i: 2">y</span><span style="--i: 3">e</span><span style="--i: 4">a</span><span style="--i: 5">r</span><span style="--i: 6">s</span></span>
+            <!-- Tow rope: ends pinned (banner, belly hook), middle sags and flutters.
+                 SMIL rather than CSS because Safari can't animate a path's shape in CSS. -->
+            <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none">
+              <path d="M0 10C12 14 25 15 50 13C75 11 88 12 100 10">
+                <animate attributeName="d" dur="1.4s" repeatCount="indefinite" calcMode="spline"
+                  keyTimes="0;.25;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                  values="M0 10C12 14 25 15 50 13C75 11 88 12 100 10;
+                          M0 10C12 12 25 11 50 13.5C75 16 88 13 100 10;
+                          M0 10C12 15.5 25 13 50 12.5C75 12 88 14 100 10;
+                          M0 10C12 13 25 14.5 50 14C75 13.5 88 11 100 10;
+                          M0 10C12 14 25 15 50 13C75 11 88 12 100 10" />
+              </path>
+            </svg>
+            <!-- Helicopter body from chopper.svg with its painted-on blade masked out, plus live blades -->
+            <svg class="chopper" viewBox="0 -2 68 28">
+              <mask id="no-blades">
+                <rect x="0" y="-2" width="68" height="28" fill="#fff" />
+                <path d="M3 -2 L37.2 4.9 L37.2 7.4 L3 1.2 Z M41.6 6.8 L63 10 L63 12 L41.6 8.6 Z" fill="#000" />
+              </mask>
+              <use href="assets/images/chopper.svg#body" mask="url(#no-blades)" />
+              <g transform="translate(39.3 6.75) rotate(11.2)">
+                <ellipse class="disc" rx="28" ry="1.5" />
+                <rect class="blade" x="-28" y="-.25" width="56" height=".5" rx=".25" />
+                <rect class="blade" x="-28" y="-.25" width="56" height=".5" rx=".25" />
+              </g>
+            </svg>
+          </span>
+        </p>
       </div>
 
-      <p class="role">a <span class="hl">fullstack developer</span></p>
+      <!-- PLACEHOLDERS: swap in real entries. One <li> per job, newest first. -->
+      <section class="section" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <ol class="jobs">
+          <li><span class="when">2024 – now</span> <span class="what">Senior Developer</span> <span class="where">Company Four</span></li>
+          <li><span class="when">2022 – 24</span> <span class="what">Fullstack Developer</span> <span class="where">Company Three</span></li>
+          <li><span class="when">2020 – 22</span> <span class="what">Backend Developer</span> <span class="where">Company Two</span></li>
+          <li><span class="when">2019 – 20</span> <span class="what">Junior Developer</span> <span class="where">Company One</span></li>
+        </ol>
+      </section>
 
-      <!-- The helicopter tows this whole line in, like an aerial banner -->
-      <p class="since">
-        Crafting solutions for
-        <span class="sr-only">5+ years</span>
-        <span class="tow" aria-hidden="true">
-          <span class="banner"><span style="--i: 0">5</span><span style="--i: 1">+</span> <span style="--i: 2">y</span><span style="--i: 3">e</span><span style="--i: 4">a</span><span style="--i: 5">r</span><span style="--i: 6">s</span></span>
-          <!-- Tow rope: ends pinned (banner, belly hook), middle sags and flutters.
-               SMIL rather than CSS because Safari can't animate a path's shape in CSS. -->
-          <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none">
-            <path d="M0 10C12 14 25 15 50 13C75 11 88 12 100 10">
-              <animate attributeName="d" dur="1.4s" repeatCount="indefinite" calcMode="spline"
-                keyTimes="0;.25;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                values="M0 10C12 14 25 15 50 13C75 11 88 12 100 10;
-                        M0 10C12 12 25 11 50 13.5C75 16 88 13 100 10;
-                        M0 10C12 15.5 25 13 50 12.5C75 12 88 14 100 10;
-                        M0 10C12 13 25 14.5 50 14C75 13.5 88 11 100 10;
-                        M0 10C12 14 25 15 50 13C75 11 88 12 100 10" />
-            </path>
-          </svg>
-          <!-- Helicopter body from chopper.svg with its painted-on blade masked out, plus live blades -->
-          <svg class="chopper" viewBox="0 -2 68 28">
-            <mask id="no-blades">
-              <rect x="0" y="-2" width="68" height="28" fill="#fff" />
-              <path d="M3 -2 L37.2 4.9 L37.2 7.4 L3 1.2 Z M41.6 6.8 L63 10 L63 12 L41.6 8.6 Z" fill="#000" />
-            </mask>
-            <use href="assets/images/chopper.svg#body" mask="url(#no-blades)" />
-            <g transform="translate(39.3 6.75) rotate(11.2)">
-              <ellipse class="disc" rx="28" ry="1.5" />
-              <rect class="blade" x="-28" y="-.25" width="56" height=".5" rx=".25" />
-              <rect class="blade" x="-28" y="-.25" width="56" height=".5" rx=".25" />
-            </g>
-          </svg>
-        </span>
-      </p>
+      <!-- PLACEHOLDERS: one <li> per certification -->
+      <section class="section" aria-labelledby="certs-title">
+        <h2 id="certs-title">Certified</h2>
+        <ul class="certs">
+          <li>Certification One <span>· Issuer · 2024</span></li>
+          <li>Certification Two <span>· Issuer · 2023</span></li>
+          <li>Certification Three <span>· Issuer · 2023</span></li>
+          <li>Certification Four <span>· Issuer · 2022</span></li>
+          <li>Certification Five <span>· Issuer · 2021</span></li>
+          <li>Certification Six <span>· Issuer · 2020</span></li>
+        </ul>
+      </section>
     </main>
   </body>
 </html>

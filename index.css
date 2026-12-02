@@ -341,6 +341,14 @@ h1 { font-weight: inherit; }
 .what { font-weight: 700; }
 .where { font-weight: 500; }
 
+.note {
+  grid-column: 2 / -1; /* under the title and company */
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
 .certs {
   display: flex;
   flex-wrap: wrap;
@@ -362,6 +370,7 @@ h1 { font-weight: inherit; }
 
 @media (max-width: 40rem) {
   .jobs li { grid-template-columns: 1fr; } /* stack: when, then what, then where */
+  .note { grid-column: auto; } /* "2 / -1" would invent a second column here */
 }
 
 /* ---------- Motion ---------- */

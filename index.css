@@ -18,6 +18,7 @@ body {
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr;
+  padding-bottom: 3rem; /* keeps the hero clear of the ground strip */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -52,6 +53,20 @@ body {
   width: min(var(--size), 13vw); /* cap so near logos don't swamp a phone */
   height: auto;
   animation: drift linear infinite; /* duration + delay set per logo in JS */
+}
+
+/* ---------- Ground: dino-game strip scrolling right→left ---------- */
+
+.ground {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: -1; /* behind the hero, in front of the sky (comes later in the DOM) */
+  width: calc(100% + 30rem); /* one spare tile so the loop never shows an edge */
+  height: 3rem;
+  pointer-events: none;
+  background: url("assets/images/ground.svg") repeat-x 0 0 / 30rem 3rem;
+  animation: run 3s linear infinite;
 }
 
 /* ---------- Top bar ---------- */
@@ -291,6 +306,7 @@ h1 { font-weight: inherit; }
 @keyframes bob { 50% { transform: translateY(-.2em); } }
 @keyframes wave { 50% { transform: translateY(-.12em) rotate(-4deg); } }
 @keyframes drift { to { translate: calc(-100vw - 100%); rotate: var(--spin); } }
+@keyframes run { to { translate: -30rem; } } /* exactly one tile, so the loop is seamless */
 @keyframes pulse { 50% { opacity: .25; } }
 @keyframes spin { to { rotate: 1turn; } }
 @keyframes pop { from { scale: 0; } }

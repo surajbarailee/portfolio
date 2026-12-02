@@ -152,60 +152,75 @@
       </section>
     </main>
 
-    <!-- Social links as racing cars on the ground. They jostle in place (so they stay clickable)
-         and stop with a name tag on hover/focus. Every few seconds one sprouts legs and leapfrogs
-         the car ahead (index.js). Livery, spot and rhythm are per-car custom properties. -->
+    <!-- Social links as racing cars on the ground, each with its logo on the door. They jostle in place
+         (so they stay clickable) and stop with a name tag on hover/focus. Every few seconds one pulls up
+         behind the car ahead, flashes its lights and rockets over it (index.js, index.css).
+         Livery, spot and rhythm are per-car custom properties. -->
     <nav class="race" aria-label="Elsewhere">
       <svg width="0" height="0" aria-hidden="true">
         <symbol id="car" viewBox="0 0 64 30">
           <path d="M6 11V6h7" fill="none" /><!-- spoiler -->
           <circle cx="34" cy="4.6" r="2.6" style="fill: var(--paper)" /><!-- driver's helmet, half hidden by the body -->
           <path d="M4 22V15q0-4 4-4h11q4-6 11-6h3q5 0 8 6h13q7 0 8 6v5z" />
-          <circle cx="28.5" cy="15" r="5" style="fill: var(--paper)" /><!-- number roundel -->
+          <circle cx="32" cy="15" r="7" style="fill: var(--paper); stroke-width: 1.5" /><!-- roundel for the logo -->
+          <circle cx="58.5" cy="15.5" r="1.6" style="fill: var(--paper); stroke-width: 1" /><!-- headlamp -->
         </symbol>
-        <defs><!-- Overtaking limbs, scaled to 0 until needed. Each limb swings from its hip or shoulder. -->
-          <g id="legs">
-            <g transform="translate(26 20)"><g class="limb"><path d="M0 0c-4 6 4 12 0 18" /><ellipse cx="2" cy="18.5" rx="3.2" ry="1.8" /></g></g>
-            <g transform="translate(38 20)"><g class="limb"><path d="M0 0c-4 6 4 12 0 18" /><ellipse cx="2" cy="18.5" rx="3.2" ry="1.8" /></g></g>
+        <defs><!-- Overtaking kit, hidden until needed -->
+          <g id="rocket"><!-- thrust, pointing left out of a nozzle at (0, 0) -->
+            <circle class="puff" r="4" /><circle class="puff" r="4" />
+            <g class="flame"><path d="M0-5.5L-9-8-7-3-26 0-7 3-9 8 0 5.5z" /><path d="M0-3L-13 0 0 3z" /></g>
           </g>
-          <g id="arms">
-            <g transform="translate(32 8)"><g class="limb"><path d="M0 0l-10-9" /><circle cx="-10" cy="-9" r="2.6" /></g></g>
-            <g transform="translate(36 8) scale(-1 1)"><g class="limb"><path d="M0 0l-10-9" /><circle cx="-10" cy="-9" r="2.6" /></g></g><!-- mirror of the left -->
-          </g>
+          <g id="lights"><!-- high beams --><circle cx="58.5" cy="15.5" r="2.6" /><path d="M63 12.5l4.5-2.5M64 15.5h5.5M63 18.5l4.5 2.5" /></g>
         </defs>
       </svg>
-      <a class="car" href="https://github.com/surajbarailee" target="_blank" rel="noopener noreferrer" style="--body: var(--ink); --left: 8%; --lap: 9s; --delay: -2s; --surge: 7vw">
+      <a class="car" href="https://github.com/surajbarailee" target="_blank" rel="noopener noreferrer" style="--body: var(--ink); --left: 8%; --lap: 9s; --delay: -2s; --surge: 3.5vw">
         <span class="tag">GitHub <span aria-hidden="true">↗</span></span>
         <svg viewBox="0 0 64 30" aria-hidden="true">
-          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
-          <g class="chassis"><use href="#car" /><text x="28.5" y="15">GH</text></g>
+          <g transform="translate(4 18)"><use class="thrust rear" href="#rocket" /></g><!-- out of the exhaust -->
+          <g transform="translate(32 22) rotate(-90)"><use class="thrust under" href="#rocket" /></g><!-- down from the floor -->
+          <g class="chassis">
+            <use href="#car" /><use class="lights" href="#lights" />
+            <path class="logo" transform="translate(26 9) scale(.5)" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </g>
           <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
           <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
         </svg>
       </a>
-      <a class="car" href="https://www.linkedin.com/in/surajbarailee/" target="_blank" rel="noopener noreferrer" style="--body: var(--accent); --left: 30%; --lap: 11s; --delay: -7s; --surge: -6vw">
+      <a class="car" href="https://www.linkedin.com/in/surajbarailee/" target="_blank" rel="noopener noreferrer" style="--body: var(--accent); --left: 30%; --lap: 11s; --delay: -7s; --surge: -3vw">
         <span class="tag">LinkedIn <span aria-hidden="true">↗</span></span>
         <svg viewBox="0 0 64 30" aria-hidden="true">
-          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
-          <g class="chassis"><use href="#car" /><text x="28.5" y="15">in</text></g>
+          <g transform="translate(4 18)"><use class="thrust rear" href="#rocket" /></g>
+          <g transform="translate(32 22) rotate(-90)"><use class="thrust under" href="#rocket" /></g>
+          <g class="chassis">
+            <use href="#car" /><use class="lights" href="#lights" />
+            <path class="logo" transform="translate(27.5 10.5) scale(.375)" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </g>
           <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
           <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
         </svg>
       </a>
-      <a class="car" href="https://x.com/SurajBarailee" target="_blank" rel="noopener noreferrer" style="--body: var(--paper); --left: 52%; --lap: 13s; --delay: -4s; --surge: 8vw">
+      <a class="car" href="https://x.com/SurajBarailee" target="_blank" rel="noopener noreferrer" style="--body: var(--paper); --left: 52%; --lap: 13s; --delay: -4s; --surge: 4vw">
         <span class="tag">X <span aria-hidden="true">↗</span></span>
         <svg viewBox="0 0 64 30" aria-hidden="true">
-          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
-          <g class="chassis"><use href="#car" /><text x="28.5" y="15">X</text></g>
+          <g transform="translate(4 18)"><use class="thrust rear" href="#rocket" /></g>
+          <g transform="translate(32 22) rotate(-90)"><use class="thrust under" href="#rocket" /></g>
+          <g class="chassis">
+            <use href="#car" /><use class="lights" href="#lights" />
+            <path class="logo" transform="translate(27.5 10.5) scale(.375)" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+          </g>
           <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
           <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
         </svg>
       </a>
-      <a class="car" href="mailto:baraileesuraj@gmail.com" style="--body: var(--accent); --left: 74%; --lap: 10s; --delay: -9s; --surge: -5vw">
+      <a class="car" href="mailto:baraileesuraj@gmail.com" style="--body: var(--accent); --left: 74%; --lap: 10s; --delay: -9s; --surge: -2.5vw">
         <span class="tag">Email <span aria-hidden="true">↗</span></span>
         <svg viewBox="0 0 64 30" aria-hidden="true">
-          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
-          <g class="chassis"><use href="#car" /><text x="28.5" y="15">@</text></g>
+          <g transform="translate(4 18)"><use class="thrust rear" href="#rocket" /></g>
+          <g transform="translate(32 22) rotate(-90)"><use class="thrust under" href="#rocket" /></g>
+          <g class="chassis">
+            <use href="#car" /><use class="lights" href="#lights" />
+            <path class="logo mail" d="M27.5 11.5h9v7h-9zl4.5 3.75 4.5-3.75" /><!-- envelope -->
+          </g>
           <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
           <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
         </svg>

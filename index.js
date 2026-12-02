@@ -45,8 +45,10 @@ motion.addEventListener("click", () => {
   else rope.unpauseAnimations();
 });
 
-// Overtaking: every few seconds a car leapfrogs the one ahead and they swap places for good.
-// The legs, arms and leap are CSS (.overtake in index.css); this only picks who and moves them.
+// Overtaking: every few seconds a car pulls up behind the one ahead, flashes its lights twice and rockets
+// over it: up on a thruster underneath, forward on one at the back, down into the gap ahead. Then the two
+// ease into each other's spots. The choreography is CSS (.overtake in index.css); this picks who and
+// measures where to tailgate and where to land.
 const race = document.querySelector(".race");
 const cars = [...race.querySelectorAll(".car")]; // kept in left-to-right order
 const spots = cars.map((car) => car.style.getPropertyValue("--left"));
@@ -54,14 +56,22 @@ setInterval(() => {
   const busy = race.matches(":hover") || race.querySelector(":focus-visible, .overtake"); // never pull a car from under the pointer
   if (busy || document.documentElement.classList.contains("paused") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const i = Math.floor(Math.random() * (cars.length - 1));
-  const [back, front] = [cars[i], cars[i + 1]];
-  [cars[i], cars[i + 1]] = [front, back];
-  back.style.setProperty("--left", spots[i + 1]);
+  const [back, front, next] = cars.slice(i, i + 3);
+  const [a, b] = [back, front].map((car) => car.getBoundingClientRect()); // jostle included; it freezes for the overtake
+  const end = next ? next.getBoundingClientRect().left : race.clientWidth; // the gap ahead runs to here
+  const shift = back.offsetLeft - a.left; // viewport x → back's `left`
+  back.style.setProperty("--tail", b.left - a.width * 1.15 + shift + "px");
+  back.style.setProperty("--land", (b.right + end - a.width) / 2 + shift + "px"); // ponytail: phone gaps are narrower than a car, so there it squeezes in bumper to bumper
+  back.style.setProperty("--from", spots[i]);
+  front.style.setProperty("--from", spots[i + 1]);
+  back.style.setProperty("--left", spots[i + 1]); // swap spots; the keyframes get them there
   front.style.setProperty("--left", spots[i]);
   back.classList.add("overtake");
   front.classList.add("overtaken");
-  back.addEventListener("animationend", () => {
+  [cars[i], cars[i + 1]] = [front, back];
+  back.onanimationend = (e) => {
+    if (e.animationName !== "overtake") return; // not the flashes and thrusts inside it
     back.classList.remove("overtake");
     front.classList.remove("overtaken");
-  }, { once: true });
-}, 4000);
+  };
+}, 7000);

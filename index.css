@@ -444,7 +444,6 @@ details[open]::details-content { block-size: auto; }
   text-decoration: none;
   pointer-events: auto;
   animation: jostle var(--lap) ease-in-out var(--delay) infinite;
-  transition: left 1.4s ease-in-out; /* overtakes swap --left (index.js) */
 }
 
 .car svg {
@@ -455,9 +454,11 @@ details[open]::details-content { block-size: auto; }
   stroke: currentColor;
   stroke-width: 2;
   stroke-linejoin: round;
+  transform-origin: bottom; /* so the landing squash keeps the wheels down */
 }
 
-.car text { fill: currentColor; stroke: none; font: 800 6px var(--sans); text-anchor: middle; dominant-baseline: central; }
+.logo { fill: currentColor; stroke: none; }
+.mail { fill: none; stroke: currentColor; stroke-width: 1.2; }
 .chassis { animation: bump .3s ease-in-out infinite alternate; } /* engine rumble; wheels stay planted */
 
 .wheel {
@@ -497,20 +498,27 @@ details[open]::details-content { block-size: auto; }
 
 .car:hover .tag, .car:focus-visible .tag { opacity: 1; scale: 1; }
 
-/* Overtaking (index.js picks who): the car behind sprouts legs and arms and leapfrogs the one ahead,
-   whose driver shakes their fists. The limbs are <defs> in index.html, reused by every car. */
-.legs, .arms { scale: 0; }
-.legs { transform-origin: 32px 20px; } /* hips */
-.arms { transform-origin: 34px 8px; } /* shoulders */
-.limb { animation: stride .25s ease-in-out infinite alternate; }
-g + g > .limb { animation-direction: alternate-reverse; } /* legs run: right out of step with the left */
-#arms .limb { animation-name: flail; animation-direction: alternate; } /* arms panic: both at once (the right is mirrored) */
-.limb path { fill: none; stroke-linecap: round; }
-.limb ellipse { fill: currentColor; } /* shoes */
-.limb circle { fill: var(--paper); stroke-width: 1.5; } /* gloves */
+/* Overtaking (index.js picks who and measures the gaps). The car behind pulls up close, flashes its lights
+   twice and rockets over the one ahead: up on the thruster underneath, forward on the one at the back, down
+   into the gap. Both hold their line until it lands (jostle frozen), then ease into each other's spots.
+   It's all one 4.5s timeline, so the keyframe %s line up. The rocket and lights are <defs> in index.html. */
+.thrust { scale: 0; }
+.flame { animation: flicker .07s infinite alternate; }
+.flame path { fill: var(--accent); }
+.flame path + path { fill: var(--paper); stroke: none; } /* white-hot core */
+.puff { fill: var(--paper); stroke-width: 1; animation: puff .5s linear infinite; }
+.puff + .puff { animation-delay: -.25s; }
+.lights { opacity: 0; }
+#lights circle { fill: var(--paper); stroke: var(--accent); stroke-width: 1.2; }
+#lights path { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
+/* after the :hover rules, so hovering can't pause an overtake halfway */
+.car.overtake, .car.overtaken { animation: jostle var(--lap) ease-in-out var(--delay) infinite paused, overtake 4.5s; }
+.car.overtaken { animation-name: jostle, make-way; }
 .car.overtake { z-index: 1; }
-.car.overtake svg { animation: leap 1.4s; } /* after the hover hop, so it wins */
-.overtake .legs, .overtake .arms, .overtaken .arms { animation: sprout 1.4s; }
+.car.overtake svg { animation: fly 4.5s; }
+.overtake .lights { animation: flash 4.5s; }
+.overtake .under { animation: thrust-under 4.5s; }
+.overtake .rear { animation: thrust-rear 4.5s; }
 
 /* ---------- Motion ---------- */
 
@@ -536,13 +544,23 @@ g + g > .limb { animation-direction: alternate-reverse; } /* legs run: right out
 @keyframes jostle { 35% { translate: var(--surge); } 70% { translate: calc(var(--surge) * -.6); } } /* surge ahead, drop back */
 @keyframes bump { to { translate: 0 -.6px; } }
 @keyframes hop { 40% { translate: 0 -.6rem; } }
-@keyframes stride { from { rotate: -35deg; } to { rotate: 35deg; } }
-@keyframes flail { from { rotate: -30deg; } to { rotate: 25deg; } }
-@keyframes sprout { from { scale: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); } 12%, 88% { scale: 1; } }
-@keyframes leap { /* % of the car's height */
-  15% { translate: 0 -33%; animation-timing-function: ease-out; } /* stands up on its new legs */
-  50% { translate: 0 -170%; animation-timing-function: ease-in; } /* clears the car ahead */
-  85% { translate: 0 -33%; }
+@keyframes flicker { to { scale: .65 1.25; } }
+@keyframes puff { from { translate: -20px 0; scale: .3; } to { translate: -46px -4px; scale: 1.8; opacity: 0; } }
+/* The overtake timeline (4.5s): tailgate by 18%, flash twice, bottom thrust at 34%, up by 47%, rear thrust
+   carries it forward to 67%, down by 75% with a squash, then from 78% both cars ease into their new spots. */
+@keyframes overtake { 0% { left: var(--from); } 18%, 47% { left: var(--tail); } 67%, 78% { left: var(--land); } } /* 100%: the new --left */
+@keyframes make-way { 0%, 78% { left: var(--from); } }
+@keyframes flash { 19%, 24%, 26%, 31% { opacity: 0; } 20%, 23%, 27%, 30% { opacity: 1; } }
+@keyframes thrust-under { 34% { scale: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); } 37%, 72% { scale: 1; } 75% { scale: 0; } }
+@keyframes thrust-rear { 45% { scale: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); } 48%, 65% { scale: 1; } 68% { scale: 0; } }
+@keyframes fly { /* % of the car's height */
+  36% { translate: 0 0; animation-timing-function: ease-out; }
+  47% { translate: 0 -130%; rotate: 0deg; }
+  55% { rotate: -6deg; } /* the rear thrust kicks the nose up */
+  64% { translate: 0 -130%; rotate: 0deg; animation-timing-function: ease-in; }
+  75% { translate: 0 0; scale: 1; animation-timing-function: ease-out; }
+  78% { scale: 1.12 .82; }
+  84% { scale: 1; }
 }
 
 /* Phones and portrait tablets: HELLO fills the width, so the sticker hangs below the band, clear of the signature */

@@ -1,89 +1,46 @@
-
-
-
-const initialBlobityOptions = {
+// Blob cursor. Blobity already skips touch screens and reduced-motion users;
+// this guard only covers its CDN failing to load.
+if (typeof Blobity === "function") {
+  new Blobity({
     licenseKey: "opensource",
-    focusableElementsOffsetX: 5,
-    focusableElementsOffsetY: 5,
-    focusableElements: '.social-icons',
-    font: "'Montserrat','Source Sans Pro',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif",
-    fontSize: 16,
-    fontWeight: 500,
-    opacity: 1,
-    dotColor: 'rgb(251, 255, 0)',
+    invert: true, // white blob + difference blend: visible on the paper and on the black band
+    dotColor: "#ffe600",
     size: 20,
-    color: 'rgb(0, 0, 0)',
-    dotSize: 15,
-    magnetic: true,
-    radius: 20,
-    kineticMorphing:true
-}  
+    dotSize: 10,
+    radius: 6,
+    focusableElementsOffsetX: 6,
+    focusableElementsOffsetY: 4,
+  });
+}
 
+// Background logos. Each gets a fixed depth (0 = far, 1 = near): near ones are bigger,
+// darker, faster and roll more, which sells the parallax. Every pass re-rolls its height and logo.
+const logos = ["python.png", "django.svg", "postgres.png", "js.png", "typescript.png", "vue.svg", "docker.svg", "aws.png", "firebase.svg"];
+const sky = document.querySelector(".sky");
+for (let i = 0; i < 14; i++) {
+  const logo = new Image();
+  const depth = Math.random();
+  const duration = 36 - depth * 22; // seconds to cross the screen
+  logo.alt = "";
+  logo.style.cssText = `--size: ${1.5 + depth * 3.5}rem; --spin: ${-(1 + depth)}turn; opacity: ${0.07 + depth * 0.13}; z-index: ${Math.round(depth * 10)};
+    animation-duration: ${duration}s; animation-delay: ${-Math.random() * duration}s;`; // negative delay: screen starts populated
+  const reroll = () => {
+    logo.src = "assets/images/" + logos[Math.floor(Math.random() * logos.length)];
+    logo.style.top = Math.random() * 92 + "%";
+  };
+  logo.addEventListener("animationiteration", reroll);
+  reroll();
+  sky.append(logo);
+}
 
+// The rope's flutter is SVG animation, which CSS can't pause: handle it here.
+const rope = document.querySelector(".rope");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) rope.pauseAnimations();
 
-document.addEventListener("DOMContentLoaded", function () {
-    new Blobity(initialBlobityOptions);
-    const circles = document.querySelectorAll(".circles li");
-    const imageSources = [
-        "assets/images/docker.svg",
-        "assets/images/firebase.svg",
-        "assets/images/js.png",
-        "assets/images/postgres.png",
-        "assets/images/python.png",
-        "assets/images/typescript.png",
-        "assets/images/vue.svg",
-        "assets/images/aws.png",
-        "assets/images/django.svg"
-    ];
-
-    circles.forEach(circle => {
-        let imgElement = circle.querySelector("img");
-        if (!imgElement) {
-            imgElement = document.createElement('img');
-            imgElement.setAttribute('alt', '');
-            imgElement.setAttribute('loading', 'lazy');
-            circle.appendChild(imgElement);
-        } else {
-            imgElement.setAttribute('loading', 'lazy');
-            if (!imgElement.hasAttribute('alt')) imgElement.setAttribute('alt', '');
-        }
-
-        // Function to change the image randomly
-        function changeImage() {
-            const randomIndex = Math.floor(Math.random() * imageSources.length);
-            try {
-                imgElement.src = imageSources[randomIndex];
-            } catch (e) {
-                // fail silently if image can't be set
-            }
-        }
-
-        // Update image on each animation iteration
-        circle.addEventListener("animationiteration", changeImage);
-
-        // Trigger initial image
-        changeImage();
-    });
-});
-
-// Guard logo animations until DOM is ready and element exists
-document.addEventListener("DOMContentLoaded", function () {
-    const logo = document.querySelectorAll('#logo path');
-    if (logo && logo.length) {
-        for (let i = 0; i < logo.length; i++) {
-            try {
-                const len = logo[i].getTotalLength();
-                logo[i].style.strokeDasharray = len;
-                logo[i].style.strokeDashoffset = len;
-                logo[i].style.animation = `line-animation 2s ease forwards ${i/7 + 0.5}s`;
-            } catch (e) {
-                // ignore SVG measurement errors
-            }
-        }
-    }
-
-    const logoFill = document.querySelector('#logo');
-    if (logoFill) {
-        logoFill.style.animation = `fill-animation 2s ease forwards 2.5s`;
-    }
+const motion = document.querySelector(".motion");
+motion.addEventListener("click", () => {
+  const paused = document.documentElement.classList.toggle("paused");
+  motion.textContent = paused ? "Play motion" : "Pause motion";
+  if (paused) rope.pauseAnimations();
+  else rope.unpauseAnimations();
 });

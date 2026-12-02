@@ -3,135 +3,88 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Hey, I'm Suraj !</title>
-    <link rel="icon" href="assets/images/settings.png" type="image/x-icon" />
-    <link rel="stylesheet" type="text/css" href="index.css" />
+    <title>Suraj Barailee · Fullstack Developer</title>
+    <meta name="description" content="Suraj Barailee, fullstack developer. Crafting solutions for 5+ years with Python, Django, Vue, TypeScript and AWS." />
+    <meta property="og:title" content="Suraj Barailee · Fullstack Developer" />
+    <meta property="og:description" content="Crafting solutions for 5+ years with Python, Django, Vue, TypeScript and AWS." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@700&display=swap" />
+    <link rel="stylesheet" href="index.css" />
+    <script src="https://cdn.blobity.gmrchk.com/by.js" defer></script>
+    <script src="index.js" defer></script>
   </head>
   <body>
-    <header aria-hidden="true"></header>
+    <!-- Tech logos drift right→left behind everything (filled by index.js) so the helicopter looks like it's flying -->
+    <div class="sky" aria-hidden="true"></div>
+
+    <header class="top">
+      <button class="motion" type="button">Pause motion</button>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/surajbarailee" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/surajbarailee/" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/SurajBarailee" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true">↗</span></a>
+        <a href="mailto:baraileesuraj@gmail.com">Email<span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
     <main>
-    <!-- Background Movement -->
-    <div class="circles">
-      <ul>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-        <li><img width="100%" alt="" aria-hidden="true" loading="lazy"/></li>
-      </ul>
-    </div>
+      <h1>
+        <span class="sr-only">Hello, I'm Suraj Barailee</span>
+        <span class="hello" aria-hidden="true"><span style="--i: 0">H</span><span style="--i: 1">E</span><span style="--i: 2">L</span><span style="--i: 3">L</span><span style="--i: 4">O</span></span>
+      </h1>
 
-    <!-- Hello -->
-    <div class="hello-div">HELLO</div>
-
-    <div class="namediv">
-      <div>I'm</div>
-    </div>
-
-    <div class="svgDiv">
-      <div class="svgDivWrapper">
-        <img src="assets/images/name.svg" alt="chopper" />
+      <div class="band">
+        <span class="im" aria-hidden="true">I'm</span>
+        <img class="signature" src="assets/images/name.svg" alt="" width="610" height="85" />
+        <a class="sticker" href="mailto:baraileesuraj@gmail.com" aria-label="Say hello by email">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path id="ring" d="M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0" fill="none" />
+            <text><textPath href="#ring" textLength="238">SAY HELLO • SAY HELLO • SAY HELLO • </textPath></text>
+          </svg>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </div>
-    
-    <div class="professionDiv">
-        <div class="profession-inner-div">
-          <div> a&nbsp; &nbsp; FULLSTACK&nbsp; &nbsp; DEVELOPER</div>
-        </div>
-      <div class="secondary-description">
-        <div>Crafting solutions since &nbsp;</div>
-        <div class="chopperContent">4-years- &nbsp;</div>
-        <div class="chopper-wrapper">
-          <div class="chopper">
-            <!-- import chopper.svg file from assets/image folder-->
-            <img src="assets/images/chopper.svg" alt="chopper" />
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div>
-      <div id="social-icons-wrapper">
-        <ul class="social" aria-label="Social links">
-          <li class="social-icons"><a href="https://x.com/SurajBarailee" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-          <li class="social-icons"><a href="https://github.com/surajbarailee" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
-          <li class="social-icons"><a href="mailto:baraileesuraj@gmail.com" aria-label="Email"><i class="fa fa-envelope" aria-hidden="true"></i></a></li>
-          <li class="social-icons"><a href="https://www.linkedin.com/in/surajbarailee/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-        </ul>
-      </div>
-    </div>
+      <p class="role">a <span class="hl">fullstack developer</span></p>
 
-
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-    ></script>
-    <script src="https://cdn.blobity.gmrchk.com/by.js"></script>
-    <script>
-      // Navigation helpers (no-op if no .list items exist)
-      const list = document.querySelectorAll(".list");
-      function activeLink() {
-        list.forEach((item) => item.classList.remove("active"));
-        this.classList.add("active");
-      }
-      list.forEach((item) => item.addEventListener("click", activeLink));
-
-      const indicator = document.querySelector("body");
-      function indicatorColor() {
-        if (!this || !indicator) return;
-        indicator.style.backgroundColor = this.style.getPropertyValue("--clr");
-      }
-      list.forEach((item) => item.addEventListener("click", indicatorColor));
-
-      // Chopper text animation: scope span creation and delays to the chopper content only
-      const text = document.querySelector(".chopperContent");
-      if (text) {
-        text.innerHTML = text.textContent.replace(/\S/g, "<span>$&</span>");
-        const elements = text.querySelectorAll("span");
-        for (let i = 0; i < elements.length; i++) {
-          elements[i].style.animationDelay = (elements.length - i - 1) * 0.05 + "s";
-        }
-      }
-    </script>
-    <script src="index.js"></script>
+      <!-- The helicopter tows this whole line in, like an aerial banner -->
+      <p class="since">
+        Crafting solutions for
+        <span class="sr-only">5+ years</span>
+        <span class="tow" aria-hidden="true">
+          <span class="banner"><span style="--i: 0">5</span><span style="--i: 1">+</span> <span style="--i: 2">y</span><span style="--i: 3">e</span><span style="--i: 4">a</span><span style="--i: 5">r</span><span style="--i: 6">s</span></span>
+          <!-- Tow rope: ends pinned (banner, belly hook), middle sags and flutters.
+               SMIL rather than CSS because Safari can't animate a path's shape in CSS. -->
+          <svg class="rope" viewBox="0 0 100 20" preserveAspectRatio="none">
+            <path d="M0 10C12 14 25 15 50 13C75 11 88 12 100 10">
+              <animate attributeName="d" dur="1.4s" repeatCount="indefinite" calcMode="spline"
+                keyTimes="0;.25;.5;.75;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
+                values="M0 10C12 14 25 15 50 13C75 11 88 12 100 10;
+                        M0 10C12 12 25 11 50 13.5C75 16 88 13 100 10;
+                        M0 10C12 15.5 25 13 50 12.5C75 12 88 14 100 10;
+                        M0 10C12 13 25 14.5 50 14C75 13.5 88 11 100 10;
+                        M0 10C12 14 25 15 50 13C75 11 88 12 100 10" />
+            </path>
+          </svg>
+          <!-- Helicopter body from chopper.svg with its painted-on blade masked out, plus live blades -->
+          <svg class="chopper" viewBox="0 -2 68 28">
+            <mask id="no-blades">
+              <rect x="0" y="-2" width="68" height="28" fill="#fff" />
+              <path d="M3 -2 L37.2 4.9 L37.2 7.4 L3 1.2 Z M41.6 6.8 L63 10 L63 12 L41.6 8.6 Z" />
+            </mask>
+            <use href="assets/images/chopper.svg#body" mask="url(#no-blades)" />
+            <g transform="translate(39.3 6.75) rotate(11.2)">
+              <ellipse class="disc" rx="28" ry="1.5" />
+              <rect class="blade" x="-28" y="-.25" width="56" height=".5" rx=".25" />
+              <rect class="blade" x="-28" y="-.25" width="56" height=".5" rx=".25" />
+            </g>
+          </svg>
+        </span>
+      </p>
     </main>
-    <footer aria-hidden="true"></footer>
   </body>
 </html>

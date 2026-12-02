@@ -51,11 +51,10 @@
 
     <header class="top">
       <button class="motion" type="button">Pause motion</button>
-      <nav aria-label="Elsewhere">
-        <a href="https://github.com/surajbarailee" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span></a>
-        <a href="https://www.linkedin.com/in/surajbarailee/" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true">↗</span></a>
-        <a href="https://x.com/SurajBarailee" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true">↗</span></a>
-        <a href="mailto:baraileesuraj@gmail.com">Email<span aria-hidden="true">↗</span></a>
+      <nav aria-label="Sections">
+        <a href="#top">Hello</a>
+        <a href="#work">Work</a>
+        <a href="#certified">Certified</a>
       </nav>
     </header>
 
@@ -116,37 +115,101 @@
         </p>
       </div>
 
-      <!-- One <li> per job, newest first -->
-      <section class="section" aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
+      <!-- One <li> per job, newest first. A job with a note uses <details> so it opens like a dropdown. -->
+      <section class="section" aria-labelledby="work">
+        <h2 id="work">Work</h2>
         <ol class="jobs">
-          <!-- TODO: one-line highlight for Fusemachines, like the rows below -->
-          <li><span class="when">2025 – now</span> <span class="what">Senior Software Engineer</span> <span class="where">Fusemachines</span></li>
-          <li><span class="when">2023 – 25</span> <span class="what">Software Engineer III</span> <span class="where">Fusemachines</span></li>
+          <!-- TODO: a <details> note for Fusemachines, like the Tekvortex row -->
+          <li><div class="row"><span class="when">2025 – now</span> <span class="what">Senior Software Engineer</span> <span class="where">Fusemachines</span></div></li>
+          <li><div class="row"><span class="when">2023 – 25</span> <span class="what">Software Engineer III</span> <span class="where">Fusemachines</span></div></li>
           <li>
-            <span class="when">Aug – Nov 2022</span> <span class="what">Software Engineer</span> <span class="where">Tekvortex</span>
-            <span class="note">Built an ingestion framework on AWS and migrated the old data platform to it, 20% more efficient.</span>
+            <details>
+              <summary class="row"><span class="when">Aug – Nov 2022</span> <span class="what">Software Engineer</span> <span class="where">Tekvortex</span></summary>
+              <div class="row"><p class="note">Built an ingestion framework on AWS and migrated the old data platform to it, 20% more efficient.</p></div>
+            </details>
           </li>
           <li>
-            <span class="when">2020 – 22</span> <span class="what">Software Engineer</span> <span class="where">Cotiviti</span>
-            <span class="note">Automated SQL data processing in Python, 70% faster. 3× Employee of the Month and 2 hackathon wins.</span>
+            <details>
+              <summary class="row"><span class="when">2020 – 22</span> <span class="what">Software Engineer</span> <span class="where">Cotiviti</span></summary>
+              <div class="row"><p class="note">Automated SQL data processing in Python, 70% faster. 3× Employee of the Month and 2 hackathon wins.</p></div>
+            </details>
           </li>
-          <li><span class="when">Jan – Mar 2020</span> <span class="what">Trainee</span> <span class="where">Cotiviti</span></li>
+          <li><div class="row"><span class="when">Jan – Mar 2020</span> <span class="what">Trainee</span> <span class="where">Cotiviti</span></div></li>
         </ol>
       </section>
 
       <!-- One <li> per certification, newest first; undated ones last -->
-      <section class="section" aria-labelledby="certs-title">
-        <h2 id="certs-title">Certified</h2>
+      <section class="section" aria-labelledby="certified">
+        <h2 id="certified">Certified</h2>
         <ul class="certs">
-          <li>Claude Certified Architect – Foundations <span>· Anthropic · 2026</span></li>
-          <li>Azure Fundamentals <span>· Microsoft · 2026</span></li>
-          <li>AWS Certified Developer – Associate <span>· AWS · 2026</span></li>
-          <li>Jr Penetration Tester <span>· TryHackMe · 2022</span></li>
-          <li>Pre Security <span>· TryHackMe · 2021</span></li>
-          <li>SAFe Practitioner <span>· Scaled Agile</span></li>
+          <li><span class="cert">Claude Certified Architect – Foundations</span> <span class="by">Anthropic · 2026</span></li>
+          <li><span class="cert">Azure Fundamentals</span> <span class="by">Microsoft · 2026</span></li>
+          <li><span class="cert">AWS Certified Developer – Associate</span> <span class="by">AWS · 2026</span></li>
+          <li><span class="cert">Jr Penetration Tester</span> <span class="by">TryHackMe · 2022</span></li>
+          <li><span class="cert">Pre Security</span> <span class="by">TryHackMe · 2021</span></li>
+          <li><span class="cert">SAFe Practitioner</span> <span class="by">Scaled Agile</span></li>
         </ul>
       </section>
     </main>
+
+    <!-- Social links as racing cars on the ground. They jostle in place (so they stay clickable)
+         and stop with a name tag on hover/focus. Every few seconds one sprouts legs and leapfrogs
+         the car ahead (index.js). Livery, spot and rhythm are per-car custom properties. -->
+    <nav class="race" aria-label="Elsewhere">
+      <svg width="0" height="0" aria-hidden="true">
+        <symbol id="car" viewBox="0 0 64 30">
+          <path d="M6 11V6h7" fill="none" /><!-- spoiler -->
+          <circle cx="34" cy="4.6" r="2.6" style="fill: var(--paper)" /><!-- driver's helmet, half hidden by the body -->
+          <path d="M4 22V15q0-4 4-4h11q4-6 11-6h3q5 0 8 6h13q7 0 8 6v5z" />
+          <circle cx="28.5" cy="15" r="5" style="fill: var(--paper)" /><!-- number roundel -->
+        </symbol>
+        <defs><!-- Overtaking limbs, scaled to 0 until needed. Each limb swings from its hip or shoulder. -->
+          <g id="legs">
+            <g transform="translate(26 20)"><g class="limb"><path d="M0 0c-4 6 4 12 0 18" /><ellipse cx="2" cy="18.5" rx="3.2" ry="1.8" /></g></g>
+            <g transform="translate(38 20)"><g class="limb"><path d="M0 0c-4 6 4 12 0 18" /><ellipse cx="2" cy="18.5" rx="3.2" ry="1.8" /></g></g>
+          </g>
+          <g id="arms">
+            <g transform="translate(32 8)"><g class="limb"><path d="M0 0l-10-9" /><circle cx="-10" cy="-9" r="2.6" /></g></g>
+            <g transform="translate(36 8) scale(-1 1)"><g class="limb"><path d="M0 0l-10-9" /><circle cx="-10" cy="-9" r="2.6" /></g></g><!-- mirror of the left -->
+          </g>
+        </defs>
+      </svg>
+      <a class="car" href="https://github.com/surajbarailee" target="_blank" rel="noopener noreferrer" style="--body: var(--ink); --left: 8%; --lap: 9s; --delay: -2s; --surge: 7vw">
+        <span class="tag">GitHub <span aria-hidden="true">↗</span></span>
+        <svg viewBox="0 0 64 30" aria-hidden="true">
+          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
+          <g class="chassis"><use href="#car" /><text x="28.5" y="15">GH</text></g>
+          <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+          <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+        </svg>
+      </a>
+      <a class="car" href="https://www.linkedin.com/in/surajbarailee/" target="_blank" rel="noopener noreferrer" style="--body: var(--accent); --left: 30%; --lap: 11s; --delay: -7s; --surge: -6vw">
+        <span class="tag">LinkedIn <span aria-hidden="true">↗</span></span>
+        <svg viewBox="0 0 64 30" aria-hidden="true">
+          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
+          <g class="chassis"><use href="#car" /><text x="28.5" y="15">in</text></g>
+          <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+          <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+        </svg>
+      </a>
+      <a class="car" href="https://x.com/SurajBarailee" target="_blank" rel="noopener noreferrer" style="--body: var(--paper); --left: 52%; --lap: 13s; --delay: -4s; --surge: 8vw">
+        <span class="tag">X <span aria-hidden="true">↗</span></span>
+        <svg viewBox="0 0 64 30" aria-hidden="true">
+          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
+          <g class="chassis"><use href="#car" /><text x="28.5" y="15">X</text></g>
+          <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+          <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+        </svg>
+      </a>
+      <a class="car" href="mailto:baraileesuraj@gmail.com" style="--body: var(--accent); --left: 74%; --lap: 10s; --delay: -9s; --surge: -5vw">
+        <span class="tag">Email <span aria-hidden="true">↗</span></span>
+        <svg viewBox="0 0 64 30" aria-hidden="true">
+          <use class="arms" href="#arms" /><use class="legs" href="#legs" />
+          <g class="chassis"><use href="#car" /><text x="28.5" y="15">@</text></g>
+          <g transform="translate(15 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+          <g transform="translate(50 23)"><g class="wheel"><circle r="6" /><path d="M-6 0H6M0-6V6" /></g><circle class="hub" r="1.8" /></g>
+        </svg>
+      </a>
+    </nav>
   </body>
 </html>

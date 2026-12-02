@@ -44,3 +44,24 @@ motion.addEventListener("click", () => {
   if (paused) rope.pauseAnimations();
   else rope.unpauseAnimations();
 });
+
+// Overtaking: every few seconds a car leapfrogs the one ahead and they swap places for good.
+// The legs, arms and leap are CSS (.overtake in index.css); this only picks who and moves them.
+const race = document.querySelector(".race");
+const cars = [...race.querySelectorAll(".car")]; // kept in left-to-right order
+const spots = cars.map((car) => car.style.getPropertyValue("--left"));
+setInterval(() => {
+  const busy = race.matches(":hover") || race.querySelector(":focus-visible, .overtake"); // never pull a car from under the pointer
+  if (busy || document.documentElement.classList.contains("paused") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const i = Math.floor(Math.random() * (cars.length - 1));
+  const [back, front] = [cars[i], cars[i + 1]];
+  [cars[i], cars[i + 1]] = [front, back];
+  back.style.setProperty("--left", spots[i + 1]);
+  front.style.setProperty("--left", spots[i]);
+  back.classList.add("overtake");
+  front.classList.add("overtaken");
+  back.addEventListener("animationend", () => {
+    back.classList.remove("overtake");
+    front.classList.remove("overtaken");
+  }, { once: true });
+}, 4000);

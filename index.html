@@ -8,7 +8,7 @@
     <meta property="og:title" content="Suraj Barailee · Fullstack Developer" />
     <meta property="og:description" content="Crafting solutions for 5+ years with Python, Django, Vue, TypeScript and AWS." />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="theme-color" content="#064f6e" /><!-- = --ink in index.css; meta tags can't read CSS -->
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,8 +20,34 @@
   <body>
     <!-- Tech logos drift right→left behind everything (filled by index.js) so the helicopter looks like it's flying -->
     <div class="sky" aria-hidden="true"></div>
-    <!-- Dino-game style ground scrolling along the bottom -->
-    <div class="ground" aria-hidden="true"></div>
+    <!-- Dino-game style ground scrolling along the bottom. Inline SVG (not a CSS background) so it takes its colours from index.css -->
+    <svg class="ground" aria-hidden="true">
+      <!-- Seamless 480×48 tile: nothing crosses x=0 or x=480 -->
+      <pattern id="ground-tile" width="480" height="48" patternUnits="userSpaceOnUse" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- soil is paper-filled so low-flying sky logos pass behind it -->
+        <rect class="soil" y="32" width="480" height="16" />
+        <!-- horizon with a few bumps and a dip -->
+        <path d="M0 32h70l3-2h12l3 2h120l2 2h10l2-2h110l4-3h8l4 3h132" />
+        <!-- grass tufts -->
+        <path d="M20 32q-2-3-3-6M23 32q-1-5 0-9M26 32q1-4 3-7M28 32q2-2 4-4" />
+        <path d="M106 32q-2-3-4-5M109 32q-1-6 1-10M112 32q1-4 3-7" />
+        <path d="M158 32l-2-4M161 32q0-3 1-6" />
+        <path d="M250 32q-2-3-4-6M253 32q-2-6 0-10M256 32q0-5 2-8M259 32q2-3 4-6" />
+        <path d="M298 32l-1-5M301 32l2-4" />
+        <path d="M396 32q-2-4-3-7M399 32q0-5 2-9M402 32q2-3 4-5" />
+        <path d="M452 32l-2-5M455 32q0-4 1-7M458 32l2-4" />
+        <!-- flowers -->
+        <path d="M190 32v-9M190 29q3-1 4-4" />
+        <circle class="flower" cx="190" cy="20.5" r="2.5" />
+        <path d="M368 32v-7M368 30q-3-1-4-3" />
+        <circle class="flower" cx="368" cy="23" r="2.2" />
+        <!-- rock -->
+        <path d="M424 32c0-4 3-5 6-5s6 1 6 5" />
+        <!-- pebbles and specks in the soil -->
+        <path stroke-width="1.5" d="M10 38h4M46 44h2M62 37h6M98 41h3M140 45h2M176 38h5M230 43h3M276 37h4M318 44h2M372 39h6M420 45h3M466 38h3M30 42h.5M128 37h.5M290 46h.5M440 40h.5" />
+      </pattern>
+      <rect width="100%" height="100%" fill="url(#ground-tile)" />
+    </svg>
 
     <header class="top">
       <button class="motion" type="button">Pause motion</button>
@@ -41,7 +67,7 @@
 
       <div class="band">
         <span class="im" aria-hidden="true">I'm</span>
-        <img class="signature" src="assets/images/name.svg" alt="" width="610" height="85" />
+        <span class="signature" aria-hidden="true"></span>
         <a class="sticker" href="mailto:baraileesuraj@gmail.com" aria-label="Say hello by email">
           <svg viewBox="0 0 100 100" aria-hidden="true">
             <path id="ring" d="M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0" fill="none" />
@@ -76,7 +102,7 @@
           <svg class="chopper" viewBox="0 -2 68 28">
             <mask id="no-blades">
               <rect x="0" y="-2" width="68" height="28" fill="#fff" />
-              <path d="M3 -2 L37.2 4.9 L37.2 7.4 L3 1.2 Z M41.6 6.8 L63 10 L63 12 L41.6 8.6 Z" />
+              <path d="M3 -2 L37.2 4.9 L37.2 7.4 L3 1.2 Z M41.6 6.8 L63 10 L63 12 L41.6 8.6 Z" fill="#000" />
             </mask>
             <use href="assets/images/chopper.svg#body" mask="url(#no-blades)" />
             <g transform="translate(39.3 6.75) rotate(11.2)">

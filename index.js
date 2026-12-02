@@ -3,8 +3,8 @@
 if (typeof Blobity === "function") {
   new Blobity({
     licenseKey: "opensource",
-    invert: true, // white blob + difference blend: visible on the paper and on the black band
-    dotColor: "#ffe600",
+    invert: true, // white blob + difference blend: visible on the paper and on the ink band
+    dotColor: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(),
     size: 20,
     dotSize: 10,
     radius: 6,

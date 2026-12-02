@@ -1,7 +1,9 @@
 :root {
-  --ink: #0d0d0d;
-  --paper: #f4f1ea;
-  --accent: #ffe600;
+  /* Palette: Sanzo Wada, "A Dictionary of Color Combinations", No. 151.
+     Change colours here only. favicon.svg and the theme-color <meta> can't read CSS, so they repeat these by hand. */
+  --paper: #f5ecc2;  /* Sulpher Yellow */
+  --ink: #064f6e;    /* Vandar Poel's Blue */
+  --accent: #f99d1b; /* Yellow Orange */
   --pad: clamp(1.25rem, 5vw, 6rem);
   --gap: clamp(.75rem, 2.5svh, 2rem);
   --sans: "Bricolage Grotesque", system-ui, sans-serif;
@@ -62,12 +64,15 @@ body {
   left: 0;
   bottom: 0;
   z-index: -1; /* behind the hero, in front of the sky (comes later in the DOM) */
-  width: calc(100% + 30rem); /* one spare tile so the loop never shows an edge */
-  height: 3rem;
+  width: calc(100% + 480px); /* one spare tile so the loop never shows an edge */
+  height: 48px; /* px, not rem: must match the SVG tile exactly or the loop jumps */
   pointer-events: none;
-  background: url("assets/images/ground.svg") repeat-x 0 0 / 30rem 3rem;
   animation: run 3s linear infinite;
 }
+
+.ground pattern { stroke: var(--ink); }
+.ground .soil { fill: var(--paper); stroke: none; }
+.ground .flower { fill: var(--accent); }
 
 /* ---------- Top bar ---------- */
 
@@ -145,7 +150,7 @@ h1 { font-weight: inherit; }
 
 .hello span:hover { transform: translateY(-.07em) rotate(calc(var(--i) * 3deg - 6deg)); }
 
-/* Full-bleed black band: breaks out of main's side padding, sits close under HELLO */
+/* Full-bleed ink band: breaks out of main's side padding, sits close under HELLO */
 .band {
   position: relative;
   display: flex;
@@ -160,14 +165,15 @@ h1 { font-weight: inherit; }
 
 .im { flex: none; font-size: clamp(1.25rem, 3vw, 2.75rem); font-weight: 500; }
 
+/* name.svg used as a mask, so the signature takes the band's text colour (the file's own stroke colour is ignored) */
 .signature {
   display: block;
   height: clamp(2.5rem, min(10vw, 18svh), 9.5rem);
-  width: auto;
+  aspect-ratio: 610 / 85;
   min-width: 0;
   max-width: 100%;
-  object-fit: contain;
-  object-position: left center;
+  background: currentColor;
+  mask: url("assets/images/name.svg") no-repeat left center / contain;
 }
 
 /* Spinning "say hello" sticker pinned to the band's top edge */
@@ -266,6 +272,7 @@ h1 { font-weight: inherit; }
 .rope path { vector-effect: non-scaling-stroke; } /* stays 2px though the SVG is stretched */
 
 .chopper {
+  fill: currentColor; /* body (chopper.svg uses currentColor) and blades follow the text colour */
   height: 2em;
   width: auto;
   aspect-ratio: 68 / 28;
@@ -306,7 +313,7 @@ h1 { font-weight: inherit; }
 @keyframes bob { 50% { transform: translateY(-.2em); } }
 @keyframes wave { 50% { transform: translateY(-.12em) rotate(-4deg); } }
 @keyframes drift { to { translate: calc(-100vw - 100%); rotate: var(--spin); } }
-@keyframes run { to { translate: -30rem; } } /* exactly one tile, so the loop is seamless */
+@keyframes run { to { translate: -480px; } } /* exactly one tile, so the loop is seamless */
 @keyframes pulse { 50% { opacity: .25; } }
 @keyframes spin { to { rotate: 1turn; } }
 @keyframes pop { from { scale: 0; } }

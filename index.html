@@ -54,7 +54,9 @@
       <nav aria-label="Sections">
         <a href="#top">Hello</a>
         <a href="#work">Work</a>
+        <a href="#built">Built</a>
         <a href="#certified">Certified</a>
+        <a href="#education">Education</a>
       </nav>
     </header>
 
@@ -118,7 +120,7 @@
       <!-- One <li> per job, newest first. A job with a note uses <details> so it opens like a dropdown. -->
       <section class="section" aria-labelledby="work">
         <h2 id="work">Work</h2>
-        <ol class="jobs">
+        <ol class="rows">
           <!-- TODO: a <details> note for Fusemachines, like the Tekvortex row -->
           <li><div class="row"><span class="when">2025 – now</span> <span class="what">Senior Software Engineer</span> <span class="where">Fusemachines</span></div></li>
           <li><div class="row"><span class="when">2023 – 25</span> <span class="what">Software Engineer III</span> <span class="where">Fusemachines</span></div></li>
@@ -138,18 +140,124 @@
         </ol>
       </section>
 
-      <!-- One <li> per certification, newest first; undated ones last -->
+      <!-- Personal projects as cards, newest first: why it exists in one line, the tech as pills. The name's link covers the whole card. -->
+      <section class="section" aria-labelledby="built">
+        <h2 id="built">Built</h2>
+        <ul class="cards">
+          <li>
+            <span class="when">2026</span>
+            <h3><a href="https://github.com/surajbarailee/workminer" target="_blank" rel="noopener noreferrer">workminer</a></h3>
+            <p>I couldn't remember years of my own work, so it digs it all out of GitHub.</p>
+            <ul class="tags"><li>Python</li><li>GitHub API</li></ul>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <h3><a href="https://github.com/surajbarailee/Transaction-Logger" target="_blank" rel="noopener noreferrer">Transaction Logger</a></h3>
+            <p>I wanted to see where my money goes online, so it logs every transaction.</p>
+            <ul class="tags"><li>Apps Script</li><li>Sheets</li></ul>
+          </li>
+          <li> <!-- links the live site, not the code -->
+            <span class="when">2026</span>
+            <h3><a href="https://surajbarailee.github.io/cca-foundation/" target="_blank" rel="noopener noreferrer">Claude exam prep</a></h3>
+            <p>A free 401-question mock exam to help others pass the Claude Architect exam.</p>
+            <ul class="tags"><li>HTML</li><li>JavaScript</li></ul>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <h3><a href="https://github.com/surajbarailee/commit-catcher" target="_blank" rel="noopener noreferrer">commit-catcher</a></h3>
+            <p>My commits were scattered across repos, so it gathers them into one dated file.</p>
+            <ul class="tags"><li>Python</li><li>GitHub API</li></ul>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <h3><a href="https://github.com/surajbarailee/cognito-jwt-cli" target="_blank" rel="noopener noreferrer">Cognito login CLI</a></h3>
+            <p>Gets an auth token for backend testing, without logging into the app.</p>
+            <ul class="tags"><li>Node.js</li><li>AWS</li></ul>
+          </li>
+          <li>
+            <span class="when">2025</span>
+            <h3><a href="https://github.com/surajbarailee/lazy-file-share" target="_blank" rel="noopener noreferrer">LazyFileShare</a></h3>
+            <p>Puts my trekking photos on the family TV, without uploading them to Google.</p>
+            <ul class="tags"><li>Node.js</li></ul>
+          </li>
+          <li>
+            <span class="when">2025</span>
+            <h3><a href="https://github.com/surajbarailee/Analytics-FE" target="_blank" rel="noopener noreferrer">Git Analytics</a></h3>
+            <p>Shows a team who is committing how much, and to which repos.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
+          </li>
+          <li>
+            <span class="when">2023</span>
+            <h3><a href="https://github.com/surajbarailee/firebase-export-to-excel" target="_blank" rel="noopener noreferrer">Firebase → Excel</a></h3>
+            <p>I was moving from Firebase to Postgres, so this got every collection out.</p>
+            <ul class="tags"><li>Python</li><li>Firebase</li></ul>
+          </li>
+          <li> <!-- links the live site, not the code -->
+            <span class="when">2020</span>
+            <h3><a href="https://surajbarailee.github.io/mynotes/" target="_blank" rel="noopener noreferrer">System admin notes</a></h3>
+            <p>One notebook can't go round a whole class, so my revision notes went online.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </li>
+          <!-- Practice repos share one card: no single link, every pill is one, newest first -->
+          <li class="practice">
+            <span class="when">2019 – now</span>
+            <h3>Practice projects</h3>
+            <p>Well, they're practice: where I learnt React, Vue, Node, Django and AWS.</p>
+            <ul class="tags">
+              <li><a href="https://github.com/surajbarailee/React-Exercises" target="_blank" rel="noopener noreferrer">React-Exercises</a></li>
+              <li><a href="https://github.com/surajbarailee/okta-react" target="_blank" rel="noopener noreferrer">okta-react</a></li>
+              <li><a href="https://github.com/surajbarailee/django-lessons" target="_blank" rel="noopener noreferrer">django-lessons</a></li>
+              <li><a href="https://github.com/surajbarailee/react-kantipur-hotel" target="_blank" rel="noopener noreferrer">react-kantipur-hotel</a></li>
+              <li><a href="https://github.com/surajbarailee/automations" target="_blank" rel="noopener noreferrer">automations</a></li>
+              <li><a href="https://github.com/surajbarailee/my-commerce" target="_blank" rel="noopener noreferrer">my-commerce</a></li>
+              <li><a href="https://github.com/surajbarailee/vue" target="_blank" rel="noopener noreferrer">vue</a></li>
+              <li><a href="https://github.com/surajbarailee/npm-package" target="_blank" rel="noopener noreferrer">npm-package</a></li>
+              <li><a href="https://github.com/surajbarailee/Python-Resources" target="_blank" rel="noopener noreferrer">Python-Resources</a></li>
+              <li><a href="https://github.com/surajbarailee/PythonExercise" target="_blank" rel="noopener noreferrer">PythonExercise</a></li>
+              <li><a href="https://github.com/surajbarailee/NodeJS" target="_blank" rel="noopener noreferrer">NodeJS</a></li>
+              <li><a href="https://github.com/surajbarailee/backbone" target="_blank" rel="noopener noreferrer">backbone</a></li>
+              <li><a href="https://github.com/surajbarailee/instagram" target="_blank" rel="noopener noreferrer">instagram</a></li>
+              <li><a href="https://github.com/surajbarailee/django-rest" target="_blank" rel="noopener noreferrer">django-rest</a></li>
+              <li><a href="https://github.com/surajbarailee/mkpasa" target="_blank" rel="noopener noreferrer">mkpasa</a></li>
+              <li><a href="https://github.com/surajbarailee/destination" target="_blank" rel="noopener noreferrer">destination</a></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- One <li> per certification, newest first; undated ones last. One with a verify page links to it
+           and wears its badge (--badge: the image; index.css tints it ink until hover). -->
       <section class="section" aria-labelledby="certified">
         <h2 id="certified">Certified</h2>
         <ul class="certs">
-          <li><span class="cert">Claude Certified Architect – Foundations</span> <span class="by">Anthropic · 2026</span></li>
-          <li><span class="cert">Azure Fundamentals</span> <span class="by">Microsoft · 2026</span></li>
-          <li><span class="cert">AWS Certified Developer – Associate</span> <span class="by">AWS · 2026</span></li>
+          <li><span class="badge" style="--badge: url(assets/images/badge-claude.png)"></span><a class="cert" href="https://www.credly.com/badges/45a6a7e4-a0de-46c5-aaa4-4a1be1bc553e" target="_blank" rel="noopener noreferrer">Claude Certified Architect – Foundations</a> <span class="by">Anthropic · 2026 · verify ↗</span></li>
+          <li><span class="badge" style="--badge: url(assets/images/badge-azure.svg)"></span><a class="cert" href="https://learn.microsoft.com/en-us/users/surajbarailee-3323/credentials/a6742ae979467a2" target="_blank" rel="noopener noreferrer">Azure Fundamentals</a> <span class="by">Microsoft · 2026 · verify ↗</span></li>
+          <li><span class="badge" style="--badge: url(assets/images/badge-aws.png)"></span><a class="cert" href="https://www.credly.com/badges/23a1e97e-dd77-425e-b08f-471587a8db12" target="_blank" rel="noopener noreferrer">AWS Certified Developer – Associate</a> <span class="by">AWS · 2026 · verify ↗</span></li>
           <li><span class="cert">Jr Penetration Tester</span> <span class="by">TryHackMe · 2022</span></li>
           <li><span class="cert">Pre Security</span> <span class="by">TryHackMe · 2021</span></li>
           <li><span class="cert">SAFe Practitioner</span> <span class="by">Scaled Agile</span></li>
         </ul>
+        <!-- Udemy courses, one <li> each. They sit in a "pile" sticker that opens, so the stickers above stay tidy.
+             The count in the sticker is filled in by index.js. -->
+        <details class="shelf">
+          <summary><span class="cert"><span class="count"></span> Udemy courses</span> <span class="by">the whole pile</span></summary>
+          <ul>
+            <li>Vue – The Complete Guide</li>
+            <li>DevOps Essentials</li>
+            <!-- TODO: the rest of the Udemy courses -->
+          </ul>
+        </details>
       </section>
+
+      <section class="section" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <ol class="rows">
+          <li><div class="row"><span class="when">2015 – 19</span> <span class="what">Bachelor of Information Technology</span> <span class="where">Kantipur City College</span></div></li>
+        </ol>
+      </section>
+
+      <!-- Sign-off. The sketchbook account lives here on purpose, not with the cars. -->
+      <p class="sketches">off the clock I sketch, over on <a href="https://www.instagram.com/lazyshadedlines/" target="_blank" rel="noopener noreferrer">@lazyshadedlines ↗</a></p>
     </main>
 
     <!-- Social links as racing cars on the ground, each with its logo on the door. They jostle in place

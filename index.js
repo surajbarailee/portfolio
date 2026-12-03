@@ -33,6 +33,9 @@ for (let i = 0; i < 14; i++) {
   sky.append(logo);
 }
 
+// Udemy pile: the sticker says how many courses are listed, so the number never goes stale
+document.querySelector(".shelf .count").textContent = document.querySelectorAll(".shelf li").length;
+
 // The rope's flutter is SVG animation, which CSS can't pause: handle it here.
 const rope = document.querySelector(".rope");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) rope.pauseAnimations();

@@ -47,7 +47,7 @@ motion.addEventListener("click", () => {
 
 // Overtaking: every few seconds a car pulls up behind the one ahead, flashes its lights twice and rockets
 // over it: up on a thruster underneath, forward on one at the back, down into the gap ahead. Then the two
-// ease into each other's spots. The choreography is CSS (.overtake in index.css); this picks who and
+// slowly drift into each other's spots. The choreography is CSS (.overtake in index.css); this picks who and
 // measures where to tailgate and where to land.
 const race = document.querySelector(".race");
 const cars = [...race.querySelectorAll(".car")]; // kept in left-to-right order
@@ -70,8 +70,8 @@ setInterval(() => {
   front.classList.add("overtaken");
   [cars[i], cars[i + 1]] = [front, back];
   back.onanimationend = (e) => {
-    if (e.animationName !== "overtake") return; // not the flashes and thrusts inside it
+    if (e.animationName !== "settle") return; // the last thing to finish, 8s in
     back.classList.remove("overtake");
     front.classList.remove("overtaken");
   };
-}, 7000);
+}, 10000);

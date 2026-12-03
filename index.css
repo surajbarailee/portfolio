@@ -433,13 +433,37 @@ details[open]::details-content { block-size: auto; }
   bottom: 16px; /* the ground tile's horizon line: wheels sit on it */
   z-index: 2; /* above the ground */
   pointer-events: none; /* only the cars catch the mouse */
+  --car: clamp(3.5rem, 6vw, 5.25rem); /* car width; the height is 30/64 of it */
+}
+
+/* Handwritten pointer to the cars, just above the first one's roof */
+.find-me {
+  position: absolute;
+  left: 1.5%;
+  bottom: calc(var(--car) * 30 / 64 + .2rem);
+  margin: 0;
+  font: clamp(1.1rem, 2vw, 1.6rem) / 1 var(--hand);
+  white-space: nowrap;
+  rotate: -4deg;
+  text-shadow: 0 0 .2em var(--paper), 0 0 .4em var(--paper); /* readable over text scrolling behind */
+  animation: fade-up .7s ease 2.5s backwards;
+}
+
+.find-me svg {
+  width: 1.1em;
+  vertical-align: -.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .car {
   position: absolute;
   left: var(--left);
   bottom: 0;
-  width: clamp(3.5rem, 6vw, 5.25rem);
+  width: var(--car);
   color: inherit;
   text-decoration: none;
   pointer-events: auto;
@@ -500,8 +524,9 @@ details[open]::details-content { block-size: auto; }
 
 /* Overtaking (index.js picks who and measures the gaps). The car behind pulls up close, flashes its lights
    twice and rockets over the one ahead: up on the thruster underneath, forward on the one at the back, down
-   into the gap. Both hold their line until it lands (jostle frozen), then ease into each other's spots.
-   It's all one 4.5s timeline, so the keyframe %s line up. The rocket and lights are <defs> in index.html. */
+   into the gap. Both hold their line until it lands (jostle frozen), then drift into each other's spots
+   over 4.5s (settle, make-way). The flight is one 4.5s timeline, so its keyframe %s line up.
+   The rocket and lights are <defs> in index.html. */
 .thrust { scale: 0; }
 .flame { animation: flicker .07s infinite alternate; }
 .flame path { fill: var(--accent); }
@@ -512,9 +537,8 @@ details[open]::details-content { block-size: auto; }
 #lights circle { fill: var(--paper); stroke: var(--accent); stroke-width: 1.2; }
 #lights path { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
 /* after the :hover rules, so hovering can't pause an overtake halfway */
-.car.overtake, .car.overtaken { animation: jostle var(--lap) ease-in-out var(--delay) infinite paused, overtake 4.5s; }
-.car.overtaken { animation-name: jostle, make-way; }
-.car.overtake { z-index: 1; }
+.car.overtake { z-index: 1; animation: jostle var(--lap) ease-in-out var(--delay) infinite paused, overtake 4.5s, settle 4.5s ease-in-out 3.5s; }
+.car.overtaken { animation: jostle var(--lap) ease-in-out var(--delay) infinite paused, make-way 4.5s ease-in-out 3.5s backwards; }
 .car.overtake svg { animation: fly 4.5s; }
 .overtake .lights { animation: flash 4.5s; }
 .overtake .under { animation: thrust-under 4.5s; }
@@ -547,9 +571,11 @@ details[open]::details-content { block-size: auto; }
 @keyframes flicker { to { scale: .65 1.25; } }
 @keyframes puff { from { translate: -20px 0; scale: .3; } to { translate: -46px -4px; scale: 1.8; opacity: 0; } }
 /* The overtake timeline (4.5s): tailgate by 18%, flash twice, bottom thrust at 34%, up by 47%, rear thrust
-   carries it forward to 67%, down by 75% with a squash, then from 78% both cars ease into their new spots. */
-@keyframes overtake { 0% { left: var(--from); } 18%, 47% { left: var(--tail); } 67%, 78% { left: var(--land); } } /* 100%: the new --left */
-@keyframes make-way { 0%, 78% { left: var(--from); } }
+   carries it forward to 67%, down by 75% with a squash. At 78% (3.5s) settle and make-way take over and
+   drift both cars into their new spots (--left). */
+@keyframes overtake { 0% { left: var(--from); } 18%, 47% { left: var(--tail); } 67%, 100% { left: var(--land); } }
+@keyframes settle { from { left: var(--land); } } /* the car that passed */
+@keyframes make-way { from { left: var(--from); } } /* the car it passed: held here until settle starts (backwards fill) */
 @keyframes flash { 19%, 24%, 26%, 31% { opacity: 0; } 20%, 23%, 27%, 30% { opacity: 1; } }
 @keyframes thrust-under { 34% { scale: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); } 37%, 72% { scale: 1; } 75% { scale: 0; } }
 @keyframes thrust-rear { 45% { scale: 0; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); } 48%, 65% { scale: 1; } 68% { scale: 0; } }

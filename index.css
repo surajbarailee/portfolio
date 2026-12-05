@@ -18,8 +18,6 @@
 
 body {
   min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr;
   padding-bottom: 7rem; /* lets the last section scroll clear of the ground strip */
   background: var(--paper);
   color: var(--ink);
@@ -33,6 +31,8 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; } /* nav links glide to their section */
 }
+
+html { scroll-padding-top: 5.5rem; } /* nav jumps land below the sticky top bar */
 
 .sr-only {
   position: absolute;
@@ -81,7 +81,12 @@ body {
 
 /* ---------- Top bar ---------- */
 
+/* Top bar sticks while you scroll; a rule fades in under it once the page moves (scroll-driven, where supported) */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -93,6 +98,13 @@ body {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
+
+@supports (animation-timeline: scroll()) {
+  .top { animation: rule linear both; animation-timeline: scroll(); animation-range: 0 4rem; }
+  .paused .top { animation-play-state: running !important; } /* it follows the scroll; "Pause motion" needn't freeze it */
+}
+
+@keyframes rule { to { box-shadow: 0 2px 0 var(--ink); } }
 
 .top nav { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 3vw, 1.75rem); }
 
@@ -309,9 +321,19 @@ h1 { font-weight: inherit; }
 
 .section { padding: clamp(4rem, 14svh, 9rem) var(--pad) 0; }
 
+/* Handwritten aside next to a heading (Built: these are side projects, not work) */
+.aside {
+  display: inline-block;
+  margin-left: .5em;
+  font: clamp(1.25rem, 2.6vw, 2rem) / 1 var(--hand);
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+  rotate: -4deg;
+}
+
 .section h2 {
   margin: 0 0 clamp(1.25rem, 4svh, 2.5rem) -.04em; /* optical: same left edge as the text below */
-  scroll-margin-top: 1.5rem; /* breathing room when the nav jumps here */
   font-size: clamp(2.75rem, 9vw, 7rem);
   font-weight: 800;
   line-height: .8;
@@ -547,6 +569,9 @@ details[open]::details-content { block-size: auto; }
 }
 
 @media (max-width: 40rem) {
+  .top { flex-wrap: nowrap; }
+  .motion { flex-shrink: 0; }
+  .top nav { flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 6px 4px; margin: -6px -4px; } /* one swipeable line keeps the sticky bar thin; padding leaves room for focus rings */
   .row { grid-template-columns: 1fr auto; } /* stack when, what, where; +/× stays on the right */
   .row > * { grid-column: 1; }
   summary::after { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
@@ -561,8 +586,11 @@ details[open]::details-content { block-size: auto; }
   bottom: 16px; /* the ground tile's horizon line: wheels sit on it */
   z-index: 2; /* above the ground */
   pointer-events: none; /* only the cars catch the mouse */
-  --car: clamp(3.5rem, 6vw, 5.25rem); /* car width; the height is 30/64 of it */
+  --car: clamp(2.75rem, 6vw, 5.25rem); /* car width; the height is 30/64 of it */
+  --room: 1; /* scales the jostle; phones have less space between cars */
 }
+
+@media (max-width: 40rem) { .race { --room: .5; } } /* six cars on a phone: half the jostle, so neighbours don't bump */
 
 /* Handwritten pointer to the cars, just above the first one's roof */
 .find-me {
@@ -693,7 +721,7 @@ details[open]::details-content { block-size: auto; }
 @keyframes pulse { 50% { opacity: .25; } }
 @keyframes spin { to { rotate: 1turn; } }
 @keyframes pop { from { scale: 0; } }
-@keyframes jostle { 35% { translate: var(--surge); } 70% { translate: calc(var(--surge) * -.6); } } /* surge ahead, drop back */
+@keyframes jostle { 35% { translate: calc(var(--surge) * var(--room)); } 70% { translate: calc(var(--surge) * var(--room) * -.6); } } /* surge ahead, drop back */
 @keyframes bump { to { translate: 0 -.6px; } }
 @keyframes hop { 40% { translate: 0 -.6rem; } }
 @keyframes flicker { to { scale: .65 1.25; } }
